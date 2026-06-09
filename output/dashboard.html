@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CryptoVision · Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0D0F14;color:#E8EAF0;font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
+  header{background:#0A0C10;border-bottom:1px solid #1E2130;padding:18px 32px;display:flex;align-items:center;justify-content:space-between}
+  header h1{font-size:20px;font-weight:700;color:#00F5C4;letter-spacing:.04em}
+  header .sub{font-size:12px;color:#5A5F75;margin-top:3px}
+  .badge{font-size:11px;padding:4px 10px;border-radius:20px;font-weight:600}
+  .badge-real{background:#00C89622;color:#00C896;border:1px solid #00C89644}
+  .badge-synth{background:#FFD16622;color:#FFD166;border:1px solid #FFD16644}
+  main{padding:24px 32px;max-width:1400px;margin:0 auto}
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px}
+  .kpi{background:#13161F;border:1px solid #1E2130;border-radius:10px;padding:14px 16px}
+  .kpi .label{font-size:11px;color:#5A5F75;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+  .kpi .value{font-size:22px;font-weight:700}
+  .kpi .sub2{font-size:11px;color:#5A5F75;margin-top:3px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+  .card{background:#13161F;border:1px solid #1E2130;border-radius:10px;padding:18px}
+  .card h3{font-size:12px;color:#5A5F75;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;font-weight:500}
+  .chart-wrap{position:relative;width:100%}
+  .coin-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1E2130}
+  .coin-row:last-child{border-bottom:none}
+  .coin-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px}
+  .metric-table{width:100%;font-size:12px;border-collapse:collapse}
+  .metric-table th{color:#5A5F75;font-weight:500;text-align:left;padding:5px 8px;border-bottom:1px solid #1E2130}
+  .metric-table td{padding:6px 8px;border-bottom:1px solid #0D0F14}
+  .tab-bar{display:flex;gap:4px;margin-bottom:14px}
+  .tab{background:transparent;border:1px solid #1E2130;color:#5A5F75;padding:5px 14px;border-radius:6px;cursor:pointer;font-size:12px;transition:.15s}
+  .tab.active{background:#1E2130;color:#E8EAF0;border-color:#2E3350}
+  @media(max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}}
+  .full-width{margin-bottom:16px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>CryptoVision</h1>
+    <div class="sub">Market Intelligence Dashboard</div>
+  </div>
+  <span class="badge badge-real">
+    📡 Datos reales (CoinGecko)
+  </span>
+</header>
+<main>
+
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    
+    <div class="kpi">
+      <div class="label"><span class="coin-dot" style="background:#4D9EFF"></span>ADA</div>
+      <div class="value" style="color:#FF5B5B">-35.33%</div>
+      <div class="sub2">30 días · RSI 31.7</div>
+    </div>
+    <div class="kpi">
+      <div class="label"><span class="coin-dot" style="background:#F0B90B"></span>BNB</div>
+      <div class="value" style="color:#FF5B5B">-0.5%</div>
+      <div class="sub2">30 días · RSI 51.6</div>
+    </div>
+    <div class="kpi">
+      <div class="label"><span class="coin-dot" style="background:#F7931A"></span>BTC</div>
+      <div class="value" style="color:#FF5B5B">-5.5%</div>
+      <div class="sub2">30 días · RSI 38.7</div>
+    </div>
+    <div class="kpi">
+      <div class="label"><span class="coin-dot" style="background:#7B5CFA"></span>ETH</div>
+      <div class="value" style="color:#FF5B5B">-13.01%</div>
+      <div class="sub2">30 días · RSI 24.6</div>
+    </div>
+    <div class="kpi">
+      <div class="label"><span class="coin-dot" style="background:#00F5C4"></span>SOL</div>
+      <div class="value" style="color:#FF5B5B">-16.44%</div>
+      <div class="sub2">30 días · RSI 36.6</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Accuracy señal</div>
+      <div class="value" style="color:#7B5CFA">66.1%</div>
+      <div class="sub2">Random Forest</div>
+    </div>
+    <div class="kpi">
+      <div class="label">MAPE precio BTC</div>
+      <div class="value" style="color:#FFD166">5.74%</div>
+      <div class="sub2">Gradient Boosting</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Régimen actual</div>
+      <div class="value" style="font-size:14px;color:#FFD166">Sideways</div>
+      <div class="sub2">KMeans clustering</div>
+    </div>
+  </div>
+
+  <!-- Fila 1 -->
+  <div class="grid-2">
+    <div class="card">
+      <h3>Rendimiento relativo (base 100)</h3>
+      <div class="chart-wrap" style="height:240px"><canvas id="perfChart" role="img" aria-label="Rendimiento relativo de 5 criptomonedas"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>BTC · Precio cierre + predicción ML</h3>
+      <div class="chart-wrap" style="height:240px"><canvas id="priceChart" role="img" aria-label="Precio BTC y predicción ML"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Fila 2 -->
+  <div class="grid-3">
+    <div class="card">
+      <h3>RSI 14 días · BTC</h3>
+      <div class="chart-wrap" style="height:180px"><canvas id="rsiChart" role="img" aria-label="RSI de BTC"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>MACD · BTC</h3>
+      <div class="chart-wrap" style="height:180px"><canvas id="macdChart" role="img" aria-label="MACD de BTC"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>Volatilidad anualizada</h3>
+      <div class="chart-wrap" style="height:180px"><canvas id="volChart" role="img" aria-label="Volatilidad por moneda"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Fila 3 -->
+  <div class="grid-2">
+    <div class="card">
+      <h3>Regímenes de mercado por mes</h3>
+      <div class="chart-wrap" style="height:220px"><canvas id="regimeChart" role="img" aria-label="Distribución de regímenes de mercado"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>Distribución retornos diarios (%)</h3>
+      <div class="chart-wrap" style="height:220px"><canvas id="retChart" role="img" aria-label="Distribución de retornos diarios"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Fila 4 -->
+  <div class="grid-2">
+    <div class="card">
+      <h3>Importancia de features · Clasificador</h3>
+      <div class="chart-wrap" style="height:220px"><canvas id="fiChart" role="img" aria-label="Importancia de features en el clasificador"></canvas"></div>
+    </div>
+    <div class="card">
+      <h3>Métricas del clasificador por clase</h3>
+      <table class="metric-table">
+        <tr><th>Clase</th><th>Precisión</th><th>Recall</th><th>F1</th></tr>
+        <tr><td>BUY</td><td>0.636</td><td>0.538</td><td>0.583</td></tr><tr><td>HOLD</td><td>0.375</td><td>0.462</td><td>0.414</td></tr><tr><td>SELL</td><td>0.828</td><td>0.8</td><td>0.814</td></tr>
+        <tr style="font-weight:700"><td colspan="2">Accuracy global</td><td colspan="2" style="color:#7B5CFA">66.1%</td></tr>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const DATES = ["2025-08-04", "2025-08-08", "2025-08-12", "2025-08-16", "2025-08-20", "2025-08-24", "2025-08-28", "2025-09-01", "2025-09-05", "2025-09-09", "2025-09-13", "2025-09-17", "2025-09-21", "2025-09-25", "2025-09-29", "2025-10-03", "2025-10-07", "2025-10-11", "2025-10-15", "2025-10-19", "2025-10-23", "2025-10-27", "2025-10-31", "2025-11-04", "2025-11-08", "2025-11-12", "2025-11-16", "2025-11-20", "2025-11-24", "2025-11-28", "2025-12-02", "2025-12-06", "2025-12-10", "2025-12-14", "2025-12-18", "2025-12-22", "2025-12-26", "2025-12-30", "2026-01-03", "2026-01-07", "2026-01-11", "2026-01-15", "2026-01-19", "2026-01-23", "2026-01-27", "2026-01-31", "2026-02-04", "2026-02-08", "2026-02-12", "2026-02-16", "2026-02-20", "2026-02-24", "2026-02-28", "2026-03-04", "2026-03-08", "2026-03-12", "2026-03-16", "2026-03-20", "2026-03-24", "2026-03-28", "2026-04-01", "2026-04-05", "2026-04-09", "2026-04-13", "2026-04-17", "2026-04-21", "2026-04-25", "2026-04-29", "2026-05-03", "2026-05-07", "2026-05-11", "2026-05-15", "2026-05-19", "2026-05-23", "2026-05-27", "2026-05-31", "2026-06-04", "2026-06-08"];
+const PERF_DS = [{"label": "ADA", "data": [100.0, 99.24, 94.8, 86.14, 87.69, 84.46, 87.31, 87.46, 101.12, 109.61, 121.88, 134.81, 122.32, 114.13, 108.45, 117.46, 115.62, 140.64, 126.16, 136.37, 126.95, 121.21, 121.01, 129.12, 136.93, 131.47, 133.29, 121.32, 120.67, 129.8, 130.23, 95.38, 104.49, 94.69, 93.03, 101.82, 89.67, 82.37, 86.23, 83.08, 75.19, 69.05, 61.04, 64.84, 57.63, 62.13, 70.13, 61.35, 54.74, 54.64, 51.22, 52.69, 58.7, 62.68, 57.95, 61.9, 56.41, 53.57, 52.6, 47.84, 43.4, 40.65, 38.13, 42.08, 40.69, 39.16, 41.45, 39.3, 38.04, 39.21, 40.26, 39.88, 39.02, 36.73, 36.09, 37.01, 37.43, 35.26, 38.74, 37.07, 37.39, 36.85, 37.35, 39.81, 42.25, 40.36, 37.52, 36.18, 35.81, 35.15, 29.97, 24.66], "borderColor": "#4D9EFF", "backgroundColor": "transparent", "borderWidth": 2, "pointRadius": 0, "tension": 0.3}, {"label": "BNB", "data": [100.0, 100.65, 99.88, 98.34, 98.64, 99.46, 101.19, 101.65, 105.03, 105.68, 111.84, 120.58, 121.77, 121.71, 115.2, 120.68, 123.7, 126.83, 126.25, 134.95, 131.24, 131.51, 129.34, 134.64, 141.84, 146.47, 159.81, 156.08, 152.27, 167.16, 187.74, 170.3, 185.86, 167.49, 164.25, 174.3, 165.38, 152.11, 151.87, 146.74, 142.88, 137.18, 129.25, 137.27, 126.86, 135.48, 137.89, 137.57, 129.21, 131.52, 127.07, 130.5, 135.01, 140.68, 139.01, 145.51, 143.16, 135.97, 134.7, 131.44, 115.54, 99.28, 93.06, 94.18, 93.08, 91.35, 94.13, 97.19, 95.07, 99.87, 103.3, 97.96, 97.92, 94.01, 94.56, 90.97, 92.17, 90.82, 97.48, 96.5, 97.58, 95.73, 94.73, 99.3, 101.83, 103.94, 98.57, 99.63, 100.54, 110.11, 95.05, 92.59], "borderColor": "#F0B90B", "backgroundColor": "transparent", "borderWidth": 2, "pointRadius": 0, "tension": 0.3}, {"label": "BTC", "data": [100.0, 100.27, 101.19, 97.73, 100.27, 101.55, 102.96, 103.33, 109.64, 113.38, 111.63, 113.5, 111.61, 111.49, 108.05, 111.14, 112.38, 111.02, 106.7, 109.15, 105.23, 102.42, 104.76, 105.99, 109.9, 110.47, 109.48, 107.22, 106.1, 114.12, 118.05, 107.11, 107.06, 101.39, 101.82, 108.31, 102.41, 100.78, 97.83, 97.42, 90.36, 86.44, 82.11, 86.36, 81.63, 84.5, 87.73, 85.4, 81.43, 83.81, 82.53, 82.46, 85.08, 88.62, 85.57, 91.78, 88.7, 84.63, 83.55, 79.61, 71.57, 65.57, 63.33, 65.02, 63.32, 61.1, 62.34, 64.64, 63.65, 66.44, 68.77, 66.11, 67.08, 62.75, 64.56, 63.68, 67.29, 66.95, 71.1, 71.79, 73.27, 72.23, 74.42, 77.04, 77.72, 76.69, 72.81, 71.42, 71.74, 69.78, 60.57, 59.85], "borderColor": "#F7931A", "backgroundColor": "transparent", "borderWidth": 2, "pointRadius": 0, "tension": 0.3}, {"label": "ETH", "data": [100.0, 105.75, 102.09, 95.89, 97.52, 97.14, 102.6, 102.49, 117.53, 120.07, 141.4, 149.35, 149.17, 151.76, 139.41, 155.9, 168.56, 176.6, 162.41, 190.29, 179.38, 174.94, 171.32, 171.78, 187.69, 179.54, 178.64, 165.37, 165.09, 178.73, 186.91, 152.89, 164.58, 155.04, 151.54, 165.88, 151.56, 143.52, 136.89, 136.19, 126.36, 120.29, 111.6, 120.2, 111.57, 120.48, 132.43, 124.17, 112.72, 119.64, 115.76, 116.96, 124.44, 131.34, 122.89, 133.79, 130.91, 117.52, 116.7, 107.72, 88.77, 83.35, 77.31, 78.28, 77.6, 73.89, 76.98, 79.02, 78.51, 81.78, 86.7, 85.2, 85.76, 79.4, 83.9, 82.31, 87.31, 87.38, 93.62, 92.28, 92.3, 91.25, 92.33, 93.69, 94.42, 90.94, 84.84, 82.29, 82.58, 80.48, 72.2, 67.25], "borderColor": "#7B5CFA", "backgroundColor": "transparent", "borderWidth": 2, "pointRadius": 0, "tension": 0.3}, {"label": "SOL", "data": [100.0, 100.1, 99.3, 91.83, 95.61, 98.87, 99.78, 99.62, 107.45, 106.41, 116.31, 134.62, 121.27, 116.64, 106.16, 115.01, 114.79, 121.7, 115.67, 133.78, 133.3, 131.74, 132.91, 140.39, 158.86, 155.41, 157.02, 138.75, 138.2, 153.85, 152.52, 124.52, 132.97, 122.99, 118.05, 131.19, 120.85, 108.81, 106.15, 101.21, 91.53, 89.46, 85.8, 92.35, 83.11, 87.34, 90.5, 87.36, 80.71, 82.64, 78.75, 80.72, 86.59, 92.52, 89.05, 96.2, 90.88, 84.08, 81.44, 76.92, 64.01, 57.49, 51.98, 56.35, 53.99, 50.98, 53.75, 57.19, 54.54, 56.81, 60.43, 58.26, 59.92, 54.4, 54.47, 52.96, 54.16, 53.46, 58.35, 55.95, 56.54, 55.1, 55.31, 58.39, 63.27, 60.41, 55.9, 55.3, 54.86, 54.12, 47.0, 43.44], "borderColor": "#00F5C4", "backgroundColor": "transparent", "borderWidth": 2, "pointRadius": 0, "tension": 0.3}];
+const BTC_CLOSE = [114199.0, 117463.0, 118774.0, 117340.0, 112778.0, 115360.0, 111216.0, 108253.0, 110725.0, 112025.0, 116160.0, 116763.0, 115716.0, 113321.0, 112143.0, 120612.0, 124774.0, 113202.0, 113157.0, 107156.0, 107618.0, 114476.0, 108241.0, 106521.0, 103396.0, 102961.0, 95508.0, 91363.0, 86784.0, 91279.0, 86281.0, 89307.0, 92723.0, 90257.0, 86065.0, 88577.0, 87230.0, 87157.0, 89926.0, 93667.0, 90442.0, 97008.0, 93753.0, 89443.0, 88308.0, 84142.0, 75639.0, 69297.0, 66938.0, 68717.0, 66919.0, 64578.0, 65884.0, 68322.0, 67271.0, 70227.0, 72682.0, 69871.0, 70893.0, 66321.0, 68232.0, 67304.0, 71117.0, 70757.0, 75149.0, 75875.0, 77445.0, 76345.0, 78655.0, 81425.0, 82146.0, 81052.0, 76952.0, 75483.0, 75822.0, 73751.0, 64022.0, 63255.0];
+const BTC_PRED  = [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 74180.82, 74610.66, 74201.37, 74290.84, 74197.34, 74157.27, 74166.32, 74246.33, 74353.32, 75319.87, 73871.24, 75394.36, 69382.24, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null];
+const BTC_RSI   = [63.71, 66.88, 67.21, 71.87, 60.0, 61.4, 53.16, 48.81, 42.89, 38.38, 47.45, 45.38, 46.66, 43.71, 46.92, 54.08, 57.24, 45.99, 50.4, 41.87, 46.16, 56.14, 47.72, 44.99, 38.15, 37.15, 33.19, 32.25, 30.57, 26.07, 19.02, 27.7, 32.06, 34.18, 31.14, 25.47, 28.07, 29.07, 35.33, 40.56, 44.37, 55.95, 57.56, 48.0, 52.41, 44.02, 32.3, 29.9, 30.99, 29.97, 29.7, 28.41, 26.35, 24.41, 25.53, 19.39, 25.46, 26.39, 28.93, 28.65, 39.46, 46.65, 56.7, 53.43, 62.72, 68.37, 68.64, 63.52, 68.41, 68.21, 66.31, 70.49, 59.98, 66.8, 64.77, 62.01, 39.17, 38.69];
+const BTC_MACD  = [1461.096, 1468.0668, 1536.2951, 1479.2735, 1124.8123, 1006.3449, 628.5882, 129.8881, -90.4746, -171.1866, 55.4674, 273.5965, 366.1394, 262.7766, 94.1557, 576.5307, 1250.9973, 911.6979, 632.632, -39.7007, -530.4612, -392.5128, -751.0085, -1153.3418, -1692.8559, -2128.9366, -3017.0555, -3996.3557, -5070.2307, -5505.6243, -6170.6583, -6385.8968, -6215.6629, -6203.427, -6450.1698, -6373.2561, -6345.654, -6257.2457, -5899.0904, -5257.0792, -4947.941, -4132.0373, -3702.3875, -3663.6934, -3681.2081, -3982.1966, -4845.0806, -5967.7037, -6965.8857, -7527.4371, -8024.0265, -8507.2007, -8685.0722, -8531.8467, -8397.9604, -7962.4971, -7335.4724, -6984.0155, -6547.7849, -6494.9451, -6227.4936, -6020.7901, -5486.7913, -5034.5301, -4273.197, -3570.213, -2853.7433, -2347.4901, -1740.1168, -1023.7795, -393.4484, 17.715, 12.9549, -107.9827, -174.4862, -389.6582, -1329.2446, -2111.3677];
+const BTC_MACD_SIG = [1223.2239, 1273.6107, 1327.3579, 1358.2984, 1310.9183, 1249.2932, 1123.9965, 923.6969, 719.6581, 540.6438, 443.2406, 409.2089, 400.5741, 372.9612, 317.1137, 369.0614, 545.6234, 618.8964, 621.6452, 489.309, 285.2722, 149.6712, -30.5116, -255.1243, -542.7184, -860.0042, -1291.4603, -1832.4854, -2480.0786, -3085.2206, -3702.335, -4239.0661, -4634.3965, -4948.2096, -5248.607, -5473.54, -5647.9648, -5769.8221, -5795.676, -5687.956, -5539.9523, -5258.3682, -4947.1711, -4690.475, -4488.6212, -4387.3361, -4478.8851, -4776.6491, -5214.4968, -5677.0852, -6146.4737, -6618.6193, -7031.91, -7331.8974, -7545.1101, -7628.5875, -7569.9644, -7452.7747, -7271.7767, -7116.4104, -6938.627, -6755.0596, -6501.4059, -6208.0308, -5821.064, -5370.8938, -4867.4637, -4363.469, -3838.7985, -3275.7947, -2699.3254, -2155.9173, -1722.1429, -1399.3108, -1154.3459, -1001.4084, -1066.9756, -1275.854];
+const BTC_MACD_HIST = [237.8721, 194.4561, 208.9372, 120.9751, -186.106, -242.9483, -495.4083, -793.8088, -810.1327, -711.8304, -387.7732, -135.6124, -34.4347, -110.1846, -222.958, 207.4693, 705.3739, 292.8015, 10.9868, -529.0097, -815.7334, -542.184, -720.4969, -898.2175, -1150.1375, -1268.9324, -1725.5952, -2163.8703, -2590.1521, -2420.4037, -2468.3233, -2146.8307, -1581.2664, -1255.2174, -1201.5628, -899.7161, -697.6892, -487.4236, -103.4144, 430.8768, 592.0113, 1126.3309, 1244.7836, 1026.7816, 807.4131, 405.1395, -366.1955, -1191.0546, -1751.3889, -1850.3519, -1877.5528, -1888.5814, -1653.1622, -1199.9493, -852.8503, -333.9096, 234.492, 468.7592, 723.9918, 621.4653, 711.1334, 734.2695, 1014.6146, 1173.5007, 1547.867, 1800.6808, 2013.7204, 2015.9789, 2098.6817, 2252.0152, 2305.877, 2173.6323, 1735.0978, 1291.3281, 979.8597, 611.7502, -262.269, -835.5137];
+const VOL_LABELS = ["ADA", "BNB", "BTC", "ETH", "SOL"];
+const VOL_VALUES = [147.64, 92.08, 73.86, 126.17, 133.12];
+const VOL_COLORS = ["#4D9EFF", "#F0B90B", "#F7931A", "#7B5CFA", "#00F5C4"];
+const FI_LABELS  = ["bb_width", "macd", "macd_signal", "volatility_14d", "rsi", "sma_7", "sma_30", "return_1d", "return_7d"];
+const FI_VALUES  = [0.1541, 0.14, 0.1353, 0.1226, 0.1007, 0.0958, 0.0955, 0.0802, 0.0757];
+const FI_COLORS  = ["#7B5CFA", "#7B5CFA", "#7B5CFA", "#00C896", "#00C896", "#00C896", "#FFD166", "#FFD166", "#FFD166"];
+const REGIME_MONTHS = ["2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"];
+const REGIME_SERIES = [{"label": "Bull Rally", "data": [0, 3, 3, 2, 4, 1, 2, 3, 2, 2, 2, 2, 0], "backgroundColor": "#00C896CC", "borderColor": "#00C896", "borderWidth": 1}, {"label": "Bear Crash", "data": [0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 1], "backgroundColor": "#FF5B5BCC", "borderColor": "#FF5B5B", "borderWidth": 1}, {"label": "Sideways", "data": [5, 5, 4, 6, 3, 6, 6, 5, 3, 5, 6, 6, 1], "backgroundColor": "#FFD166CC", "borderColor": "#FFD166", "borderWidth": 1}];
+const RET_DS = [{"label": "ADA", "data": [{"x": "ADA", "y": -8.176}, {"x": "ADA", "y": 6.706}, {"x": "ADA", "y": -8.876}, {"x": "ADA", "y": -1.833}, {"x": "ADA", "y": -0.76}, {"x": "ADA", "y": -8.984}, {"x": "ADA", "y": -9.49}, {"x": "ADA", "y": -5.186}, {"x": "ADA", "y": 10.609}, {"x": "ADA", "y": 7.81}, {"x": "ADA", "y": -7.038}, {"x": "ADA", "y": -11.93}, {"x": "ADA", "y": -0.952}, {"x": "ADA", "y": 10.351}, {"x": "ADA", "y": -6.69}, {"x": "ADA", "y": -3.682}, {"x": "ADA", "y": 8.086}, {"x": "ADA", "y": 7.571}, {"x": "ADA", "y": -6.267}, {"x": "ADA", "y": -3.754}, {"x": "ADA", "y": -1.567}, {"x": "ADA", "y": -3.208}, {"x": "ADA", "y": 9.863}, {"x": "ADA", "y": -26.764}, {"x": "ADA", "y": -1.753}, {"x": "ADA", "y": -9.269}, {"x": "ADA", "y": 5.832}, {"x": "ADA", "y": 3.087}, {"x": "ADA", "y": 9.559}, {"x": "ADA", "y": -5.784}, {"x": "ADA", "y": 11.197}, {"x": "ADA", "y": 2.682}, {"x": "ADA", "y": 3.376}, {"x": "ADA", "y": 6.212}, {"x": "ADA", "y": -10.786}, {"x": "ADA", "y": 21.641}, {"x": "ADA", "y": 12.873}, {"x": "ADA", "y": 9.454}, {"x": "ADA", "y": 15.61}, {"x": "ADA", "y": 0.882}, {"x": "ADA", "y": -0.535}, {"x": "ADA", "y": -6.907}, {"x": "ADA", "y": 1.127}, {"x": "ADA", "y": 1.385}, {"x": "ADA", "y": -7.544}, {"x": "ADA", "y": -4.978}, {"x": "ADA", "y": -3.987}, {"x": "ADA", "y": 1.798}, {"x": "ADA", "y": -10.294}, {"x": "ADA", "y": -3.654}, {"x": "ADA", "y": 8.396}, {"x": "ADA", "y": -5.851}, {"x": "ADA", "y": 0.173}, {"x": "ADA", "y": -1.025}, {"x": "ADA", "y": -8.15}, {"x": "ADA", "y": 1.355}, {"x": "ADA", "y": -5.025}, {"x": "ADA", "y": -17.736}, {"x": "ADA", "y": 6.819}, {"x": "ADA", "y": -11.116}, {"x": "ADA", "y": 2.871}, {"x": "ADA", "y": -12.512}, {"x": "ADA", "y": 6.111}, {"x": "ADA", "y": -6.205}, {"x": "ADA", "y": -14.727}, {"x": "ADA", "y": -1.746}, {"x": "ADA", "y": -11.588}, {"x": "ADA", "y": -9.035}, {"x": "ADA", "y": -0.173}, {"x": "ADA", "y": -1.454}, {"x": "ADA", "y": -1.821}, {"x": "ADA", "y": -9.386}, {"x": "ADA", "y": -3.577}, {"x": "ADA", "y": -9.3}, {"x": "ADA", "y": -3.292}, {"x": "ADA", "y": -4.317}, {"x": "ADA", "y": 4.689}, {"x": "ADA", "y": 0.332}, {"x": "ADA", "y": -4.477}, {"x": "ADA", "y": 6.771}, {"x": "ADA", "y": -0.167}, {"x": "ADA", "y": -9.13}, {"x": "ADA", "y": 6.045}, {"x": "ADA", "y": -4.466}, {"x": "ADA", "y": 2.539}, {"x": "ADA", "y": 6.595}, {"x": "ADA", "y": -4.518}, {"x": "ADA", "y": -6.321}, {"x": "ADA", "y": -2.162}, {"x": "ADA", "y": 8.307}, {"x": "ADA", "y": 11.416}], "backgroundColor": "#4D9EFF88", "borderColor": "#4D9EFF", "borderWidth": 1, "pointRadius": 3}, {"label": "BNB", "data": [{"x": "BNB", "y": -3.989}, {"x": "BNB", "y": 4.096}, {"x": "BNB", "y": -1.611}, {"x": "BNB", "y": 9.52}, {"x": "BNB", "y": 0.645}, {"x": "BNB", "y": -2.335}, {"x": "BNB", "y": -2.631}, {"x": "BNB", "y": 3.249}, {"x": "BNB", "y": 7.809}, {"x": "BNB", "y": 6.789}, {"x": "BNB", "y": -5.168}, {"x": "BNB", "y": -5.116}, {"x": "BNB", "y": -5.169}, {"x": "BNB", "y": 1.198}, {"x": "BNB", "y": -0.053}, {"x": "BNB", "y": 0.833}, {"x": "BNB", "y": 6.892}, {"x": "BNB", "y": 9.776}, {"x": "BNB", "y": -3.379}, {"x": "BNB", "y": -1.863}, {"x": "BNB", "y": 2.495}, {"x": "BNB", "y": -2.175}, {"x": "BNB", "y": 7.335}, {"x": "BNB", "y": -9.29}, {"x": "BNB", "y": -1.933}, {"x": "BNB", "y": 0.993}, {"x": "BNB", "y": 3.043}, {"x": "BNB", "y": 5.049}, {"x": "BNB", "y": 9.135}, {"x": "BNB", "y": -1.46}, {"x": "BNB", "y": 5.83}, {"x": "BNB", "y": 3.429}, {"x": "BNB", "y": 1.736}, {"x": "BNB", "y": 6.212}, {"x": "BNB", "y": -6.076}, {"x": "BNB", "y": 2.536}, {"x": "BNB", "y": 1.78}, {"x": "BNB", "y": 6.118}, {"x": "BNB", "y": 3.332}, {"x": "BNB", "y": 1.114}, {"x": "BNB", "y": -2.442}, {"x": "BNB", "y": -2.744}, {"x": "BNB", "y": 1.316}, {"x": "BNB", "y": 9.113}, {"x": "BNB", "y": -1.192}, {"x": "BNB", "y": -5.35}, {"x": "BNB", "y": 3.262}, {"x": "BNB", "y": 0.302}, {"x": "BNB", "y": -0.463}, {"x": "BNB", "y": -3.376}, {"x": "BNB", "y": 0.614}, {"x": "BNB", "y": -3.997}, {"x": "BNB", "y": 0.453}, {"x": "BNB", "y": 0.908}, {"x": "BNB", "y": -8.021}, {"x": "BNB", "y": -1.054}, {"x": "BNB", "y": -5.026}, {"x": "BNB", "y": -2.584}, {"x": "BNB", "y": 4.677}, {"x": "BNB", "y": -7.584}, {"x": "BNB", "y": 2.693}, {"x": "BNB", "y": -0.232}, {"x": "BNB", "y": 2.546}, {"x": "BNB", "y": -6.263}, {"x": "BNB", "y": -13.677}, {"x": "BNB", "y": 0.587}, {"x": "BNB", "y": -5.785}, {"x": "BNB", "y": -2.42}, {"x": "BNB", "y": 1.788}, {"x": "BNB", "y": -1.89}, {"x": "BNB", "y": -0.93}, {"x": "BNB", "y": -9.884}, {"x": "BNB", "y": 1.079}, {"x": "BNB", "y": -12.101}, {"x": "BNB", "y": -1.161}, {"x": "BNB", "y": -1.003}, {"x": "BNB", "y": -0.162}, {"x": "BNB", "y": 12.314}, {"x": "BNB", "y": -0.762}, {"x": "BNB", "y": 4.205}, {"x": "BNB", "y": -1.65}, {"x": "BNB", "y": -1.537}, {"x": "BNB", "y": 5.345}, {"x": "BNB", "y": 2.075}, {"x": "BNB", "y": -3.794}, {"x": "BNB", "y": 4.828}, {"x": "BNB", "y": 0.206}, {"x": "BNB", "y": -14.072}, {"x": "BNB", "y": -0.039}, {"x": "BNB", "y": 4.763}, {"x": "BNB", "y": 3.455}], "backgroundColor": "#F0B90B88", "borderColor": "#F0B90B", "borderWidth": 1, "pointRadius": 3}, {"label": "BTC", "data": [{"x": "BTC", "y": -4.34}, {"x": "BTC", "y": 1.174}, {"x": "BTC", "y": -3.355}, {"x": "BTC", "y": -2.731}, {"x": "BTC", "y": 0.272}, {"x": "BTC", "y": -2.07}, {"x": "BTC", "y": -7.239}, {"x": "BTC", "y": 3.7}, {"x": "BTC", "y": 1.667}, {"x": "BTC", "y": 3.507}, {"x": "BTC", "y": -5.058}, {"x": "BTC", "y": -5.447}, {"x": "BTC", "y": -3.868}, {"x": "BTC", "y": 2.658}, {"x": "BTC", "y": -0.108}, {"x": "BTC", "y": 1.28}, {"x": "BTC", "y": 2.289}, {"x": "BTC", "y": 7.552}, {"x": "BTC", "y": -1.521}, {"x": "BTC", "y": -3.498}, {"x": "BTC", "y": 1.116}, {"x": "BTC", "y": -1.538}, {"x": "BTC", "y": 6.207}, {"x": "BTC", "y": -9.274}, {"x": "BTC", "y": 0.431}, {"x": "BTC", "y": -1.664}, {"x": "BTC", "y": 2.022}, {"x": "BTC", "y": 4.394}, {"x": "BTC", "y": -0.04}, {"x": "BTC", "y": -0.506}, {"x": "BTC", "y": -1.54}, {"x": "BTC", "y": 3.496}, {"x": "BTC", "y": 1.39}, {"x": "BTC", "y": 5.18}, {"x": "BTC", "y": -4.645}, {"x": "BTC", "y": -1.207}, {"x": "BTC", "y": 3.825}, {"x": "BTC", "y": 6.373}, {"x": "BTC", "y": 6.103}, {"x": "BTC", "y": 2.069}, {"x": "BTC", "y": -1.04}, {"x": "BTC", "y": -3.592}, {"x": "BTC", "y": 5.665}, {"x": "BTC", "y": -0.897}, {"x": "BTC", "y": -3.443}, {"x": "BTC", "y": -3.084}, {"x": "BTC", "y": 0.519}, {"x": "BTC", "y": 2.6}, {"x": "BTC", "y": -3.888}, {"x": "BTC", "y": -0.421}, {"x": "BTC", "y": 3.412}, {"x": "BTC", "y": -6.449}, {"x": "BTC", "y": 0.359}, {"x": "BTC", "y": 0.449}, {"x": "BTC", "y": -1.589}, {"x": "BTC", "y": 3.026}, {"x": "BTC", "y": -4.597}, {"x": "BTC", "y": -1.198}, {"x": "BTC", "y": 7.26}, {"x": "BTC", "y": -5.476}, {"x": "BTC", "y": -0.084}, {"x": "BTC", "y": -2.66}, {"x": "BTC", "y": 0.885}, {"x": "BTC", "y": -3.404}, {"x": "BTC", "y": -13.192}, {"x": "BTC", "y": 2.881}, {"x": "BTC", "y": -5.012}, {"x": "BTC", "y": -4.718}, {"x": "BTC", "y": 2.919}, {"x": "BTC", "y": -1.42}, {"x": "BTC", "y": -1.269}, {"x": "BTC", "y": -5.303}, {"x": "BTC", "y": -1.909}, {"x": "BTC", "y": -10.106}, {"x": "BTC", "y": -2.617}, {"x": "BTC", "y": 0.966}, {"x": "BTC", "y": -2.934}, {"x": "BTC", "y": 3.451}, {"x": "BTC", "y": 0.917}, {"x": "BTC", "y": 4.16}, {"x": "BTC", "y": 2.284}, {"x": "BTC", "y": -3.423}, {"x": "BTC", "y": 3.691}, {"x": "BTC", "y": -1.332}, {"x": "BTC", "y": -1.36}, {"x": "BTC", "y": 3.522}, {"x": "BTC", "y": -2.664}, {"x": "BTC", "y": -8.385}, {"x": "BTC", "y": 1.463}, {"x": "BTC", "y": 2.858}, {"x": "BTC", "y": 3.177}], "backgroundColor": "#F7931A88", "borderColor": "#F7931A", "borderWidth": 1, "pointRadius": 3}, {"label": "ETH", "data": [{"x": "ETH", "y": -4.806}, {"x": "ETH", "y": 0.27}, {"x": "ETH", "y": -2.15}, {"x": "ETH", "y": -2.54}, {"x": "ETH", "y": 5.755}, {"x": "ETH", "y": -7.433}, {"x": "ETH", "y": -7.219}, {"x": "ETH", "y": 2.648}, {"x": "ETH", "y": 5.627}, {"x": "ETH", "y": 7.989}, {"x": "ETH", "y": -6.707}, {"x": "ETH", "y": -8.633}, {"x": "ETH", "y": -1.729}, {"x": "ETH", "y": 1.265}, {"x": "ETH", "y": 1.737}, {"x": "ETH", "y": -0.385}, {"x": "ETH", "y": 17.165}, {"x": "ETH", "y": 8.261}, {"x": "ETH", "y": -3.243}, {"x": "ETH", "y": -4.788}, {"x": "ETH", "y": 8.119}, {"x": "ETH", "y": -0.644}, {"x": "ETH", "y": 7.141}, {"x": "ETH", "y": -18.202}, {"x": "ETH", "y": -2.255}, {"x": "ETH", "y": -0.12}, {"x": "ETH", "y": 4.187}, {"x": "ETH", "y": 4.165}, {"x": "ETH", "y": 7.646}, {"x": "ETH", "y": 0.077}, {"x": "ETH", "y": 17.766}, {"x": "ETH", "y": 6.011}, {"x": "ETH", "y": 5.619}, {"x": "ETH", "y": 7.708}, {"x": "ETH", "y": -9.227}, {"x": "ETH", "y": 4.77}, {"x": "ETH", "y": 9.919}, {"x": "ETH", "y": 9.464}, {"x": "ETH", "y": 14.665}, {"x": "ETH", "y": 0.021}, {"x": "ETH", "y": -0.164}, {"x": "ETH", "y": -5.734}, {"x": "ETH", "y": 6.077}, {"x": "ETH", "y": -0.499}, {"x": "ETH", "y": -6.438}, {"x": "ETH", "y": -8.138}, {"x": "ETH", "y": -4.344}, {"x": "ETH", "y": 1.698}, {"x": "ETH", "y": -8.036}, {"x": "ETH", "y": -0.512}, {"x": "ETH", "y": 2.161}, {"x": "ETH", "y": -7.418}, {"x": "ETH", "y": -0.105}, {"x": "ETH", "y": 0.359}, {"x": "ETH", "y": -5.302}, {"x": "ETH", "y": 1.186}, {"x": "ETH", "y": -10.232}, {"x": "ETH", "y": -6.863}, {"x": "ETH", "y": 8.872}, {"x": "ETH", "y": -7.182}, {"x": "ETH", "y": 1.032}, {"x": "ETH", "y": -6.238}, {"x": "ETH", "y": 0.781}, {"x": "ETH", "y": -7.25}, {"x": "ETH", "y": -10.293}, {"x": "ETH", "y": 5.672}, {"x": "ETH", "y": -7.222}, {"x": "ETH", "y": -7.7}, {"x": "ETH", "y": 6.146}, {"x": "ETH", "y": -1.138}, {"x": "ETH", "y": -0.693}, {"x": "ETH", "y": -5.798}, {"x": "ETH", "y": -3.012}, {"x": "ETH", "y": -17.592}, {"x": "ETH", "y": -0.868}, {"x": "ETH", "y": -1.434}, {"x": "ETH", "y": -4.62}, {"x": "ETH", "y": 4.574}, {"x": "ETH", "y": -3.461}, {"x": "ETH", "y": 5.548}, {"x": "ETH", "y": -2.07}, {"x": "ETH", "y": -6.076}, {"x": "ETH", "y": 9.262}, {"x": "ETH", "y": -3.687}, {"x": "ETH", "y": -1.895}, {"x": "ETH", "y": 1.474}, {"x": "ETH", "y": -2.471}, {"x": "ETH", "y": -6.105}, {"x": "ETH", "y": 0.657}, {"x": "ETH", "y": 11.828}, {"x": "ETH", "y": 6.396}], "backgroundColor": "#7B5CFA88", "borderColor": "#7B5CFA", "borderWidth": 1, "pointRadius": 3}, {"label": "SOL", "data": [{"x": "SOL", "y": -2.264}, {"x": "SOL", "y": 5.624}, {"x": "SOL", "y": -5.535}, {"x": "SOL", "y": -1.339}, {"x": "SOL", "y": 0.105}, {"x": "SOL", "y": -11.635}, {"x": "SOL", "y": -9.563}, {"x": "SOL", "y": 6.393}, {"x": "SOL", "y": 15.741}, {"x": "SOL", "y": 5.089}, {"x": "SOL", "y": -7.458}, {"x": "SOL", "y": -7.887}, {"x": "SOL", "y": -3.592}, {"x": "SOL", "y": 8.414}, {"x": "SOL", "y": -3.817}, {"x": "SOL", "y": 3.416}, {"x": "SOL", "y": 15.658}, {"x": "SOL", "y": 11.326}, {"x": "SOL", "y": -4.706}, {"x": "SOL", "y": -5.575}, {"x": "SOL", "y": -0.194}, {"x": "SOL", "y": -4.621}, {"x": "SOL", "y": 9.15}, {"x": "SOL", "y": -18.362}, {"x": "SOL", "y": -4.015}, {"x": "SOL", "y": -9.913}, {"x": "SOL", "y": 5.441}, {"x": "SOL", "y": 4.148}, {"x": "SOL", "y": 6.788}, {"x": "SOL", "y": -1.295}, {"x": "SOL", "y": 9.299}, {"x": "SOL", "y": 6.383}, {"x": "SOL", "y": 0.922}, {"x": "SOL", "y": 7.627}, {"x": "SOL", "y": -7.611}, {"x": "SOL", "y": 6.027}, {"x": "SOL", "y": 3.611}, {"x": "SOL", "y": 11.131}, {"x": "SOL", "y": 7.859}, {"x": "SOL", "y": 1.055}, {"x": "SOL", "y": -0.402}, {"x": "SOL", "y": -0.358}, {"x": "SOL", "y": 2.266}, {"x": "SOL", "y": 1.038}, {"x": "SOL", "y": -3.756}, {"x": "SOL", "y": -8.984}, {"x": "SOL", "y": -2.171}, {"x": "SOL", "y": 4.113}, {"x": "SOL", "y": -4.957}, {"x": "SOL", "y": -4.652}, {"x": "SOL", "y": -0.964}, {"x": "SOL", "y": -9.214}, {"x": "SOL", "y": -0.164}, {"x": "SOL", "y": -0.794}, {"x": "SOL", "y": -9.963}, {"x": "SOL", "y": 0.381}, {"x": "SOL", "y": -7.483}, {"x": "SOL", "y": -7.589}, {"x": "SOL", "y": 8.034}, {"x": "SOL", "y": -9.998}, {"x": "SOL", "y": 2.506}, {"x": "SOL", "y": -3.471}, {"x": "SOL", "y": 8.355}, {"x": "SOL", "y": -9.581}, {"x": "SOL", "y": -13.157}, {"x": "SOL", "y": 0.121}, {"x": "SOL", "y": -4.09}, {"x": "SOL", "y": -5.556}, {"x": "SOL", "y": 2.389}, {"x": "SOL", "y": -2.54}, {"x": "SOL", "y": -3.135}, {"x": "SOL", "y": -7.506}, {"x": "SOL", "y": -1.079}, {"x": "SOL", "y": -16.777}, {"x": "SOL", "y": -4.201}, {"x": "SOL", "y": -4.124}, {"x": "SOL", "y": -2.441}, {"x": "SOL", "y": -0.861}, {"x": "SOL", "y": -0.799}, {"x": "SOL", "y": 6.853}, {"x": "SOL", "y": 0.891}, {"x": "SOL", "y": -7.528}, {"x": "SOL", "y": 13.158}, {"x": "SOL", "y": -4.529}, {"x": "SOL", "y": -2.757}, {"x": "SOL", "y": 5.572}, {"x": "SOL", "y": -1.176}, {"x": "SOL", "y": -10.193}, {"x": "SOL", "y": 2.847}, {"x": "SOL", "y": 8.332}, {"x": "SOL", "y": 7.271}], "backgroundColor": "#00F5C488", "borderColor": "#00F5C4", "borderWidth": 1, "pointRadius": 3}];
+
+const GRID_COLOR = '#1E2130';
+const TEXT_COLOR = '#5A5F75';
+const base = {
+  responsive:true, maintainAspectRatio:false,
+  plugins:{legend:{display:false}},
+  scales:{
+    x:{ticks:{color:TEXT_COLOR,maxRotation:0,autoSkip:true,maxTicksLimit:8},grid:{color:GRID_COLOR}},
+    y:{ticks:{color:TEXT_COLOR},grid:{color:GRID_COLOR}}
+  }
+};
+
+// 1. Rendimiento relativo
+new Chart('perfChart', {
+  type:'line', data:{labels:DATES, datasets:PERF_DS},
+  options:{...base, plugins:{legend:{display:true,labels:{color:'#E8EAF0',boxWidth:10,font:{size:11}}}}}
+});
+
+// 2. Precio + predicción
+new Chart('priceChart', {
+  type:'line',
+  data:{labels:DATES, datasets:[
+    {label:'Real',data:BTC_CLOSE,borderColor:'#E8EAF0',backgroundColor:'transparent',borderWidth:1.5,pointRadius:0,tension:0.2},
+    {label:'ML Pred',data:BTC_PRED,borderColor:'#00F5C4',backgroundColor:'transparent',borderWidth:1.5,pointRadius:0,tension:0.2,borderDash:[4,3]}
+  ]},
+  options:{...base, plugins:{legend:{display:true,labels:{color:'#E8EAF0',boxWidth:10,font:{size:11}}}}}
+});
+
+// 3. RSI
+new Chart('rsiChart', {
+  type:'line',
+  data:{labels:DATES, datasets:[
+    {label:'RSI',data:BTC_RSI,borderColor:'#FFD166',backgroundColor:'transparent',borderWidth:1.5,pointRadius:0}
+  ]},
+  options:{...base,
+    plugins:{annotation:{annotations:{}}, legend:{display:false}},
+    scales:{
+      x:{ticks:{color:TEXT_COLOR,maxTicksLimit:6},grid:{color:GRID_COLOR}},
+      y:{min:0,max:100,ticks:{color:TEXT_COLOR,stepSize:25},grid:{color:GRID_COLOR}}
+    }
+  }
+});
+
+// 4. MACD
+new Chart('macdChart', {
+  type:'bar',
+  data:{labels:DATES, datasets:[
+    {type:'line',label:'MACD',data:BTC_MACD,borderColor:'#FFD166',backgroundColor:'transparent',borderWidth:1.5,pointRadius:0,order:0},
+    {type:'line',label:'Signal',data:BTC_MACD_SIG,borderColor:'#FF6B6B',backgroundColor:'transparent',borderWidth:1.2,pointRadius:0,order:1},
+    {type:'bar',label:'Histograma',data:BTC_MACD_HIST,
+      backgroundColor:BTC_MACD_HIST.map(v=>v>=0?'#00C89655':'#FF5B5B55'),
+      borderColor:BTC_MACD_HIST.map(v=>v>=0?'#00C896':'#FF5B5B'),
+      borderWidth:1,order:2}
+  ]},
+  options:{...base, plugins:{legend:{display:false}}}
+});
+
+// 5. Volatilidad
+new Chart('volChart', {
+  type:'bar',
+  data:{labels:VOL_LABELS, datasets:[{data:VOL_VALUES,backgroundColor:VOL_COLORS,borderRadius:4}]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    indexAxis:'y',
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{ticks:{color:TEXT_COLOR,callback:v=>v+'%'},grid:{color:GRID_COLOR}},
+      y:{ticks:{color:'#E8EAF0'},grid:{color:GRID_COLOR}}
+    }
+  }
+});
+
+// 6. Regímenes
+new Chart('regimeChart', {
+  type:'bar',
+  data:{labels:REGIME_MONTHS, datasets:REGIME_SERIES},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:true,labels:{color:'#E8EAF0',boxWidth:10,font:{size:10}}}},
+    scales:{
+      x:{stacked:true,ticks:{color:TEXT_COLOR,maxTicksLimit:8,maxRotation:45},grid:{color:GRID_COLOR}},
+      y:{stacked:true,ticks:{color:TEXT_COLOR},grid:{color:GRID_COLOR}}
+    }
+  }
+});
+
+// 7. Retornos scatter
+new Chart('retChart', {
+  type:'scatter',
+  data:{datasets:RET_DS},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:true,labels:{color:'#E8EAF0',boxWidth:10,font:{size:10}}}},
+    scales:{
+      x:{type:'category',labels:["ADA", "BNB", "BTC", "ETH", "SOL"],ticks:{color:'#E8EAF0'},grid:{color:GRID_COLOR}},
+      y:{ticks:{color:TEXT_COLOR,callback:v=>v+'%'},grid:{color:GRID_COLOR}}
+    }
+  }
+});
+
+// 8. Feature importances
+new Chart('fiChart', {
+  type:'bar',
+  data:{labels:FI_LABELS, datasets:[{data:FI_VALUES,backgroundColor:FI_COLORS,borderRadius:4}]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    indexAxis:'y',
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{ticks:{color:TEXT_COLOR},grid:{color:GRID_COLOR}},
+      y:{ticks:{color:'#E8EAF0',font:{size:11}},grid:{color:GRID_COLOR}}
+    }
+  }
+});
+</script>
+</body>
+</html>

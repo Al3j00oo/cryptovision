@@ -1,0 +1,78 @@
+════════════════════════════════════════════════════════════════
+  C R Y P T O V I S I O N  ·  Reporte de Análisis
+  Generado: 2026-06-08  19:00:36
+════════════════════════════════════════════════════════════════
+
+▌ RESUMEN DE DATOS
+----------------------------------------
+  Período analizado : 2025-06-09 → 2026-06-08
+  Monedas           : ADA, BNB, BTC, ETH, SOL
+  Total registros   : 460
+
+▌ RENDIMIENTO PERÍODO COMPLETO
+----------------------------------------
+  ADA    ▼  -75.34%   Volatilidad: 147.6%   RSI actual: 31.7
+  BNB    ▼   -7.41%   Volatilidad:  92.1%   RSI actual: 51.6
+  BTC    ▼  -40.15%   Volatilidad:  73.9%   RSI actual: 38.7
+  ETH    ▼  -32.75%   Volatilidad: 126.2%   RSI actual: 24.6
+  SOL    ▼  -56.56%   Volatilidad: 133.1%   RSI actual: 36.6
+
+▌ ESTADÍSTICAS DE RETORNOS DIARIOS
+----------------------------------------
+  ADA    Media: -1.207%  Std: 7.968%  Skew: +0.04  Kurt: +0.53
+  BNB    Media: +0.044%  Std: 5.070%  Skew: -0.30  Kurt: +0.55
+  BTC    Media: -0.483%  Std: 3.978%  Skew: -0.42  Kurt: +0.37
+  ETH    Media: -0.208%  Std: 6.771%  Skew: +0.18  Kurt: +0.33
+  SOL    Media: -0.670%  Std: 6.964%  Skew: +0.08  Kurt: -0.19
+
+▌ CORRELACIONES DE RETORNOS
+----------------------------------------
+  ADA ↔ BNB  :  0.688
+  ADA ↔ BTC  :  0.720
+  ADA ↔ ETH  :  0.819
+  ADA ↔ SOL  :  0.840
+  BNB ↔ BTC  :  0.772
+  BNB ↔ ETH  :  0.756
+  BNB ↔ SOL  :  0.804
+  BTC ↔ ETH  :  0.809
+  BTC ↔ SOL  :  0.812
+  ETH ↔ SOL  :  0.865
+
+▌ MODELO ML — CLASIFICADOR DE SEÑAL (RF)
+----------------------------------------
+  BUY    Precisión: 0.636  Recall: 0.538  F1: 0.583  Soporte: 13
+  HOLD   Precisión: 0.375  Recall: 0.462  F1: 0.414  Soporte: 13
+  SELL   Precisión: 0.828  Recall: 0.800  F1: 0.814  Soporte: 30
+  Accuracy global: 0.661
+
+▌ MODELO ML — PREDICCIÓN DE PRECIO BTC (GBR)
+----------------------------------------
+  MAPE (error porcentual absoluto): 5.74%
+  Precisión estimada del modelo  : 94.26%
+
+▌ TOP FEATURES — SEÑAL DE TRADING
+----------------------------------------
+  bb_width             0.1541  ██████████████████████████████
+  macd                 0.1400  ███████████████████████████
+  macd_signal          0.1353  ███████████████████████████
+  volatility_14d       0.1226  ████████████████████████
+  rsi                  0.1007  ████████████████████
+  sma_7                0.0958  ███████████████████
+  sma_30               0.0955  ███████████████████
+  return_1d            0.0802  ████████████████
+  return_7d            0.0757  ███████████████
+
+▌ RÉGIMEN DE MERCADO DETECTADO
+----------------------------------------
+  Régimen más reciente: Sideways
+  Fecha              : 2026-06-08
+
+  Distribución histórica de regímenes:
+    Sideways            67.0%  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+    Bull Rally          28.6%  ▓▓▓▓▓▓▓▓▓
+    Bear Crash           4.4%  ▓
+
+════════════════════════════════════════════════════════════════
+  Disclaimer: Este análisis usa datos sintéticos.
+  No constituye asesoría financiera.
+════════════════════════════════════════════════════════════════
